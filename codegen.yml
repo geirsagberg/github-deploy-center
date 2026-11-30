@@ -4,10 +4,11 @@ documents: "./src/**/*.graphql"
 generates:
   src/generated/graphql.ts:
     plugins:
-      - "typescript"
       - "typescript-operations"
       - "typescript-graphql-request"
     config:
       avoidOptionals: true
       nonOptionalTypename: true
       useTypeImports: true
+      defaultScalarType: string
+      enumType: native
