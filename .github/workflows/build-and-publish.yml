@@ -9,16 +9,19 @@ on:
       - '**/*.yml'
   workflow_dispatch:
 
-env:
-  GITHUB_TOKEN: ${{ github.token }}
+permissions: {}
 
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     name: Build and publish
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2.2.0
@@ -54,9 +57,7 @@ jobs:
         run: bun run package
 
       - name: Create release
-        id: create_release
-        uses: softprops/action-gh-release@v3.0.4
-        with:
-          tag_name: v${{ github.run_number }}
-          files: ./artifacts/release.zip
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ github.run_number }}
+        run: gh release create "$TAG" ./artifacts/release.zip --target "$GITHUB_SHA" --generate-notes
