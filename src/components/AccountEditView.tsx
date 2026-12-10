@@ -5,6 +5,7 @@ import {
   Checkbox,
   FormControlLabel,
   Icon,
+  Link,
   TextField,
   Typography,
 } from '@mui/material'
@@ -178,18 +179,35 @@ export function AccountEditView({
           autoComplete="off"
           helperText="Leave blank to keep the current token."
         />
-        <FormControlLabel
-          control={
-            <Checkbox
-              checked={tokenStorage === 'local'}
-              onChange={(event) =>
-                setTokenStorage(event.target.checked ? 'local' : 'session')
-              }
-            />
-          }
-          label="Remember token between sessions"
-          sx={{ mr: 0 }}
-        />
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 1.5,
+            flexWrap: 'wrap',
+          }}
+        >
+          <Link
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/settings/tokens/new"
+          >
+            Create a token with the <code>repo</code> scope.
+          </Link>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={tokenStorage === 'local'}
+                onChange={(event) =>
+                  setTokenStorage(event.target.checked ? 'local' : 'session')
+                }
+              />
+            }
+            label="Remember token between sessions"
+            sx={{ mr: 0 }}
+          />
+        </Box>
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
         <Button
